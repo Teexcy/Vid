@@ -1,0 +1,59 @@
+# Copy to config.yaml and tweak.
+
+reddit:
+  subreddits:
+    - AmItheAsshole
+    - tifu
+    - relationship_advice
+    - TrueOffMyChest
+    - confession
+  time_filter: day        # hour | day | week | month | year | all
+  min_upvotes: 1000
+  min_chars: 400
+  max_chars: 1800
+  exclude_nsfw: true
+  paraphrase: false       # requires OPENAI_API_KEY
+
+tts:
+  engine: edge            # edge | elevenlabs
+  edge:
+    voice: en-US-AriaNeural
+    rate: "+10%"
+    pitch: "+0Hz"
+  elevenlabs:
+    voice_id: 21m00Tcm4TlvDq8ikWAM
+    model_id: eleven_turbo_v2_5
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  footage_dir: assets/footage
+  music_dir: assets/music
+  music_volume: 0.08          # 0..1
+  voice_volume: 1.0
+  subtitles:
+    enabled: true
+    font: "DejaVu Sans"        # any font installed on system; falls back to default
+    font_size: 70
+    primary_color: "&H00FFFFFF"   # white
+    outline_color: "&H00000000"   # black outline
+    outline: 4
+    shadow: 0
+    margin_v: 350                 # vertical margin from bottom (1080x1920)
+    word_highlight_color: "&H0000FFFF" # yellow karaoke highlight
+
+upload:
+  enabled: false           # set true after you've logged in via `tiktok-pipeline login`
+  caption_template: "{title} #fyp #foryou #storytime #reddit #aita"
+  privacy: PUBLIC_TO_EVERYONE   # PUBLIC_TO_EVERYONE | MUTUAL_FOLLOW_FRIENDS | SELF_ONLY
+  schedule:
+    times_of_day_utc:
+      - "09:00"
+      - "15:00"
+      - "21:00"
+    posts_per_day: 3
+
+paths:
+  output_dir: output/videos
+  cache_dir: output/cache
