@@ -1,0 +1,48 @@
+[project]
+name = "tiktok-faceless-pipeline"
+version = "0.1.0"
+description = "Faceless TikTok content pipeline: Reddit stories + gameplay footage + TTS, with scheduled uploads."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "F1nn" }]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "edge-tts>=6.1.10",
+    "faster-whisper>=1.0.3",
+    "playwright>=1.45",
+    "apscheduler>=3.10",
+    "python-dotenv>=1.0",
+    "tenacity>=8.4",
+]
+
+[project.optional-dependencies]
+paraphrase = ["openai>=1.40"]
+elevenlabs = ["elevenlabs>=1.5"]
+dev = ["ruff>=0.5", "pytest>=8.2"]
+
+[project.scripts]
+tiktok-pipeline = "tiktok_pipeline.cli:app"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/tiktok_pipeline/cli.py" = ["B008"]  # Typer requires call-in-default for Option/Argument
