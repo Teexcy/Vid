@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets / state
+.env
+.env.local
+storage/
+**/storage_state.json
+**/playwright_user_data/
+
+# Generated content / large media — never commit
+output/
+assets/footage/*
+!assets/footage/.gitkeep
+assets/music/*
+!assets/music/.gitkeep
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+*.m4a
+
+# Whisper model cache
+models/
